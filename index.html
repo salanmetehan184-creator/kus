@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0a1838">
+<title>Sana bir mektup var</title>
+<meta property="og:title" content="Sana bir mektup var">
+<meta property="og:description" content="Açmak için soruyu cevapla.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='88'>🕊️</text></svg>">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,500;0,600;1,500&family=Marck+Script&display=swap">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.module.js">
+<link rel="stylesheet" href="stil.css">
+</head>
+<body>
+<canvas id="film" aria-label="Beyaz bir güvercin, boynunda mektupla uçuyor"></canvas>
+<div id="golge" class="gizli"></div>
+
+<p id="not" role="status" aria-live="polite"></p>
+
+<section id="bilgi" class="gizli"><p id="ust">Sana varmasına</p><p id="sure"></p><p id="yer"></p></section>
+<button id="ses" type="button" class="gizli" aria-pressed="false" >Sesi aç</button>
+
+<section id="kondu" class="gizli"><h2 id="konduYazi"></h2><p id="konduAlt"></p><button id="ac" type="button">Mektubu aç</button><button id="tekrar" type="button">Yolculuğu baştan izle</button></section>
+<button id="don" type="button" class="gizli">Mektuba dön</button>
+
+<form id="kapi" autocomplete="off">
+  <h1 id="kapiBaslik">Sana bir mektup var</h1>
+  <label for="cevap" id="soru"></label>
+  <input id="cevap" type="text" autocapitalize="none" spellcheck="false" enterkeyhint="go" required>
+  <p id="hata" role="alert"></p>
+  <button id="gir" type="submit">Devam et</button>
+</form>
+
+<div id="mektup" role="dialog" aria-modal="true" aria-label="Mektup" hidden>
+  <svg width="0" height="0" aria-hidden="true"><filter id="mum" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="3" seed="4" result="g"/><feDisplacementMap in="SourceGraphic" in2="g" scale="7" result="s"/><feGaussianBlur in="s" stdDeviation="2.2" result="b"/><feSpecularLighting in="b" surfaceScale="6" specularConstant=".85" specularExponent="26" lighting-color="#ffd9cf" result="p"><feDistantLight azimuth="235" elevation="48"/></feSpecularLighting><feComposite in="p" in2="s" operator="in" result="p2"/><feDiffuseLighting in="b" surfaceScale="5" diffuseConstant="1.15" lighting-color="#fff" result="d"><feDistantLight azimuth="235" elevation="55"/></feDiffuseLighting><feComposite in="d" in2="s" operator="arithmetic" k1="1" result="d2"/><feComposite in="p2" in2="d2" operator="arithmetic" k2="1" k3="1" result="r"/><feComposite in="r" in2="s" operator="in"/></filter></svg>
+  <button id="zarf" type="button" aria-label="Mührü kır ve mektubu aç"><i class="ic"></i><i class="on"></i><i class="kapak"></i><svg class="muhur" viewBox="0 0 120 120"><g filter="url(#mum)"><path fill="#9c1420" d="M60 6c14-2 24 6 34 14s21 20 20 36-6 24-14 36-24 23-42 22-28-8-38-18S5 76 7 58s8-28 20-39S46 8 60 6Z"/><circle cx="60" cy="60" r="35" fill="none" stroke="#b9202c" stroke-width="4"/><text id="harf" x="60" y="77" text-anchor="middle" fill="#c9303b"></text></g></svg><span id="zarfYazi"></span></button>
+  <article id="kagit" tabindex="-1"><p id="hitap"></p><div id="metin"></div><p id="imza"></p></article>
+  <button id="kapat" type="button">Mektubu kapat</button>
+</div>
+
+<p id="kaynak" class="gizli"><a href="kaynaklar.html" target="_blank" rel="noopener">Harita © OpenStreetMap, Esri</a></p>
+<script src="gizli.js"></script>
+<script src="yerler.js"></script>
+<script type="module" src="uygulama.js"></script>
+</body>
+</html>
