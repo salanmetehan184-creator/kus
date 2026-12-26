@@ -2,7 +2,7 @@ import { filmKur } from './film.js';
 import { kis } from './dunya.js';
 const $ = i => document.getElementById(i), bekle = ms => new Promise(r => setTimeout(r, ms)), goster = (e, a) => $(e).classList.toggle('gizli', !a);
 const oku = k => { try { return localStorage.getItem(k); } catch { return null; } }, sakla = (k, v) => { try { localStorage.setItem(k, v); } catch { } };
-const paket = location.hash.slice(1), hafiza = 'kus:' + paket.slice(-24), telefon = matchMedia('(pointer: coarse)').matches;
+const paket = (location.hash.match(/[\w.-]+/) || [''])[0].replace(/\.+$/, ''), hafiza = 'kus:' + paket.slice(-24), telefon = matchMedia('(pointer: coarse)').matches;
 
 let kaynakZ, ekranZ, D = null, P = null, mod = 'kapi', tur = null, notlar = [], sonNot = -1, notZ, gecisHedef = 0, mesgul = false, onizlemeBitti = false;
 const simdi = () => (Date.now() - P.t0) / 1000;
@@ -11,7 +11,7 @@ const olmasi = () => { if (P.onizle) return onizlemeBitti ? 'ev' : 'yol'; const 
 const filmP = filmKur($('film'), { from: [41.7, 27.2], to: [41.0, 28.7], t0: 0, t1: 72e5 }, { telefon }).then(d => { D = d; once = performance.now(); requestAnimationFrame(kare); return d; });
 filmP.catch(e => { console.error(e); $('hata').textContent = 'Burada açılmadı. Linki Chrome ya da Safari ile aç.'; });
 
-if (!paket) { for (const e of ['soru', 'cevap', 'gir']) $(e).hidden = true; $('hata').textContent = 'Link eksik görünüyor. Mesajdaki linke yeniden dokun.'; }
+if (!Gizli.tam(paket)) { for (const e of ['soru', 'cevap', 'gir']) $(e).hidden = true; $('hata').textContent = 'Link eksik görünüyor. Mesajdaki linke yeniden dokun.'; }
 else { try { $('soru').textContent = Gizli.soru(paket); } catch { $('hata').textContent = 'Link eksik görünüyor. Mesajdaki linke yeniden dokun.'; $('gir').disabled = true; } const e = oku(hafiza); if (e) gir(e, true); }
 $('kapi').addEventListener('submit', e => { e.preventDefault(); gir($('cevap').value); });
 
